@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TUITZ — Impulsamos marcas que convierten</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic:wght@400;700&family=Roboto+Mono:wght@300;400;500&family=Glacial+Indifference:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 (iconos elegantes y modernos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    :root {
+      --color-bg: #000000;
+      --color-text: #ffffff;
+      --color-accent: #FDFF69;
+      --color-dark: #111111;
+      --color-light: #f8f8f8;
+      
+      --font-heading: 'League Gothic', sans-serif;
+      --font-body: 'Glacial Indifference', system-ui, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Menú sticky */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(253,255,105,0.12);
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(0,0,0,0.95);
+      box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    /* Hero con diagonales */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #000 0%, #111 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -20%; right: -20%; bottom: 0;
+      background: linear-gradient(45deg, transparent 40%, var(--color-accent) 41%, var(--color-accent) 59%, transparent 60%);
+      opacity: 0.18;
+      transform: skewY(-12deg);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(5rem, 12vw, 11rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, #fff 30%, var(--color-accent) 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.92;
+      font-weight: 300;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #000;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 1.2rem;
+      padding: 1rem 2.6rem;
+      border-radius: 50px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: all 0.35s;
+      box-shadow: 0 8px 30px rgba(253,255,105,0.25);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 50px rgba(253,255,105,0.4);
+    }
+
+    /* Secciones alternas */
+    section {
+      padding: 12vh 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 700;
+      margin-bottom: 4rem;
+      text-align: center;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--color-accent), #fff, var(--color-accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .about {
+      background: var(--color-dark);
+      text-align: center;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+      margin-top: 5rem;
+    }
+
+    .value-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(253,255,105,0.12);
+      padding: 2.5rem;
+      border-radius: 16px;
+      transition: all 0.4s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--color-accent);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .value-card i {
+      font-size: 3.2rem;
+      color: var(--color-accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .services {
+      background: #000;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #111 0%, #000 100%);
+      border: 1px solid rgba(253,255,105,0.08);
+      padding: 2.8rem;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--color-accent);
+      transform: scale(1.04);
+      box-shadow: 0 25px 70px rgba(253,255,105,0.15);
+    }
+
+    .service-card i {
+      font-size: 3.8rem;
+      color: var(--color-accent);
+      margin-bottom: 1.8rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 2.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Contacto / CTA */
+    .contact {
+      background: var(--color-dark);
+      text-align: center;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin: 4rem 0;
+      font-size: 1.4rem;
+    }
+
+    .contact-info a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .contact-info a:hover {
+      transform: scale(1.08);
+      display: inline-block;
+    }
+
+    .contact-info i {
+      margin-right: 0.8rem;
+      font-size: 1.6rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 5%;
+      background: #000;
+      border-top: 1px solid rgba(253,255,105,0.1);
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; } /* puedes agregar menú hamburguesa después */
+      .hero h1 { font-size: 5.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">TUITZ</a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>IMPULSAMOS<br>MARCAS QUE<br>CONVIERTEN</h1>
+      <p>Estrategia digital audaz • Resultados medibles • Crecimiento sin excusas</p>
+      <a href="https://wa.me/529987688798?text=Hola%20Tuitz%21%20Quiero%20mi%20consulta%20gratuita" class="cta-btn">Agenda tu consulta gratuita</a>
+    </div>
+  </section>
+
+  <section class="about" id="sobre">
+    <h2 class="section-title">SOBRE NOSOTROS</h2>
+    <p style="max-width:800px; margin:0 auto 4rem; font-size:1.4rem; text-align:center;">
+      Creamos experiencias digitales que no solo se ven bien, sino que <strong>generan ingresos reales</strong>.
+    </p>
+
+    <div class="values">
+      <div class="value-card">
+        <i class="fas fa-rocket"></i>
+        <h3>Excelencia</h3>
+        <p>No entregamos proyectos. Entregamos resultados superiores al promedio.</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-chart-line"></i>
+        <h3>Resultados</h3>
+        <p>Todo lo que hacemos se mide. Si no convierte, no sirve.</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-handshake"></i>
+        <h3>Compromiso</h3>
+        <p>Tu meta es la nuestra. Estamos hasta que el número suba.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicios">
+    <h2 class="section-title">SERVICIOS PREMIUM</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Diseño Web Estratégico</h3>
+        <p>SEO técnico + CRO + 100% responsivo + velocidad obsesiva</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-robot"></i>
+        <h3>Automatización</h3>
+        <p>Workflows inteligentes + chatbots 24/7 + integraciones que ahorran horas</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-paint-brush"></i>
+        <h3>Branding Premium</h3>
+        <p>Identidad visual coherente, poderosa y memorable</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-chart-pie"></i>
+        <h3>Optimización y Análisis</h3>
+        <p>Datos → Insights → Decisiones → Crecimiento</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <h2 class="section-title">¿LISTO PARA CRECER?</h2>
+    <p style="font-size:1.6rem; margin-bottom:3rem;">Consulta gratuita • Análisis personalizado • Cotización a tu medida</p>
+
+    <div class="contact-info">
+      <a href="https://wa.me/529987688798?text=Hola%20Tuitz%21%20Quiero%20mi%20consulta%20gratuita"><i class="fab fa-whatsapp"></i> +52 998 768 8798</a>
+      <a href="mailto:soytuitz@gmail.com"><i class="fas fa-envelope"></i> soytuitz@gmail.com</a>
+    </div>
+
+    <a href="https://wa.me/529987688798?text=Hola%20Tuitz%21%20Quiero%20mi%20consulta%20gratuita" class="cta-btn" style="margin-top:3rem;">Hablar ahora por WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>© 2026 TUITZ — Impulsamos marcas que convierten</p>
+  </footer>
+
+  <script>
+    // Efecto scroll header
+    window.addEventListener('scroll', () => {
+      document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+
+</body>
+</html>
